@@ -117,20 +117,20 @@
         clearInterval(id);
 
         // タイムアップを表示する
-        typedfield.textCotent = '';
+        typedfield.textContent = '';
         untypedfield.textContent = 'タイムアップ！';
 
         // 10ms後にダイアログ表示
         setTimeout(() => {
             const result = confirm(rankCheck(score));
+            
+            // OKボタンがクリックされたらリロードする
+            if (result == true) {
+                window.location.reload();
+            } else {
+                document.removeEventListener('keypress', keyPress);
+            }
         }, 10);
-
-        // OKボタンがクリックされたらリロードする
-        if (result == true) {
-            window.location.reload();
-        } else {
-            document.removeEventListener('keypress', keyPress);
-        }
     };
     
     //カウントダウンタイマー
